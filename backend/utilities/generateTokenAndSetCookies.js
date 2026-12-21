@@ -8,7 +8,7 @@ export const generateTokenAndSetCookie = async (res, userId) => {
 
     res.cookie("token", token, {
         httpOnly: true,
-        secure: process.env.JWT_SECRET === "production",
+        secure: process.env.NODE_ENV === "production",
         sameSite: "strict",
         maxAge: 24 * 60 * 60 * 1000
     });
